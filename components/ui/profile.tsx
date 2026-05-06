@@ -9,6 +9,7 @@ export default function Profile() {
         width={44}
         height={44}
         className="rounded-full ring-1 ring-zinc-200"
+        priority
       />
       <div className="flex flex-col gap-0.5">
         <span className="text-sm font-medium leading-none">Lucas Andrade</span>

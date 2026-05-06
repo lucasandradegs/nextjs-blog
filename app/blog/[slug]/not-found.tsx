@@ -1,13 +1,21 @@
 import Link from "next/link";
+import { getAllPosts } from "@/lib/posts";
+import { redis } from "@/lib/redis";
 
-const mockPosts = [
-  { title: "Variáveis e Escopos", views: 142, slug: "variaveis-e-escopos" },
-  { title: "Closures na prática", views: 98, slug: "closures" },
-  { title: "Event Loop explicado", views: 87, slug: "event-loop" },
-  { title: "Promises e async/await", views: 73, slug: "promises-async-await" },
-];
+export default async function NotFound() {
+  const allPosts = getAllPosts();
 
-export default function NotFound() {
+  const topPosts = await (async () => {
+    if (allPosts.length === 0) return [];
+    const counts = await redis.mget<(number | null)[]>(
+      ...allPosts.map((p) => `views:${p.slug}`)
+    );
+    return allPosts
+      .map((post, i) => ({ ...post, views: Number(counts[i]) || 0 }))
+      .sort((a, b) => b.views - a.views)
+      .slice(0, 4);
+  })();
+
   return (
     <div className="bg-zinc-50 text-black px-5 md:px-12 font-poppins min-h-screen">
       <main className="w-full max-w-6xl flex flex-col gap-10 mx-auto py-16 md:py-28">
@@ -33,7 +41,7 @@ export default function NotFound() {
               <span className="text-xs text-zinc-400">os que as pessoas mais leram</span>
             </div>
             <ul className="flex flex-col">
-              {mockPosts.map((post) => (
+              {topPosts.map((post) => (
                 <li key={post.slug}>
                   <Link
                     href={`/blog/${post.slug}`}
@@ -43,11 +51,16 @@ export default function NotFound() {
                       {post.title}
                     </span>
                     <span className="text-xs text-zinc-400 tabular-nums">
-                      {post.views} views
+                      {post.views} {post.views === 1 ? "visualização" : "visualizações"}
                     </span>
                   </Link>
                 </li>
               ))}
+              {topPosts.length === 0 && (
+                <li className="text-sm text-zinc-400 py-3">
+                  Nenhum post por enquanto.
+                </li>
+              )}
             </ul>
           </div>
           <div className="flex flex-col gap-5 flex-1">
@@ -63,14 +76,19 @@ export default function NotFound() {
               <div className="flex flex-col gap-2 mt-2">
                 <input
                   type="text"
+                  disabled
                   placeholder="ex: Generators em JavaScript"
-                  className="w-full border border-zinc-200 bg-white rounded px-4 py-3 text-sm placeholder:text-zinc-400 focus:outline-none focus:border-zinc-400 transition-colors"
+                  className="w-full border border-zinc-200 bg-zinc-50 rounded px-4 py-3 text-sm placeholder:text-zinc-300 cursor-not-allowed opacity-60"
                 />
                 <button
                   type="button"
-                  className="w-full bg-zinc-900 text-white text-sm py-3 rounded hover:bg-zinc-700 transition-colors font-medium cursor-pointer"
+                  disabled
+                  className="w-full bg-zinc-200 text-zinc-400 text-sm py-3 rounded font-medium cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   Enviar sugestão
+                  <span className="text-[11px] bg-zinc-300 text-zinc-500 px-1.5 py-0.5 rounded font-normal">
+                    em breve
+                  </span>
                 </button>
               </div>
             </div>

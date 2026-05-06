@@ -1,5 +1,6 @@
-import { Geist, Geist_Mono, Poppins } from 'next/font/google'
 import localFont from 'next/font/local'
+
+import { Geist, Geist_Mono, Poppins } from 'next/font/google'
 
 export const geist = Geist({
   variable: "--font-geist-sans",
@@ -14,6 +15,6 @@ export const geistMono = Geist_Mono({
 export const poppins = Poppins({ weight: ["400", "500", "600", "700"], subsets: ['latin'], variable: '--font-poppins' })
 
 export const gliker = localFont({
-  src: '../fonts/Gliker-Regular.woff2',
+  src: '../../fonts/Gliker-Regular.woff2',
   variable: '--font-gliker'
 })

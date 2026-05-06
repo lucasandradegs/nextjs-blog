@@ -1,5 +1,5 @@
-import Profile from "./ui/profile";
-import Topics from "./ui/topics";
+import Profile from "../components/ui/profile";
+import Topics from "../components/ui/topics";
 
 export default function Home() {
   return (

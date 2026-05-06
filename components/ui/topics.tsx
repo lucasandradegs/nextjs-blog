@@ -1,5 +1,6 @@
-import { getAllPosts } from "../lib/posts"
 import Link from "next/link"
+
+import { getAllPosts } from "../../lib/posts"
 
 export default function Topics() {
   const posts = getAllPosts()
