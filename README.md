@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Blog pessoal — Lucas Andrade
 
-## Getting Started
+Esse é o meu blog sobre JavaScript e React. A ideia é simples: escrever sobre o que eu estudo, do jeito que eu penso, pra fixar o conteúdo e talvez ajudar alguém no processo.
 
-First, run the development server:
+Não é uma fonte da verdade — é a minha memória em texto.
+
+## Stack
+
+- **[Next.js 16](https://nextjs.org)** com App Router
+- **[MDX](https://mdxjs.com)** pra escrever os posts em Markdown
+- **[Upstash Redis](https://upstash.com)** pra contar views e likes
+- **[Tailwind CSS v4](https://tailwindcss.com)** pra estilização
+- **[Vercel Analytics](https://vercel.com/analytics)** pra métricas
+- **[Motion](https://motion.dev)** pras animações dos ícones
+
+## Rodando localmente
+
+Você vai precisar de um projeto no Upstash Redis e das variáveis de ambiente configuradas.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+# clone o repo
+git clone https://github.com/lucasandradegs/blog-nextjs
+
+# instala as dependências
+pnpm install
+
+# cria o .env.local com as variáveis do Upstash
+cp .env.example .env.local
+
+# roda
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre o [http://localhost:3000](http://localhost:3000) e é isso.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Variáveis de ambiente
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+UPSTASH_REDIS_REST_URL=
+UPSTASH_REDIS_REST_TOKEN=
+```
 
-## Learn More
+## Adicionando um post
 
-To learn more about Next.js, take a look at the following resources:
+Cria um arquivo `.md` dentro de `posts/` com o seguinte frontmatter:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```md
+---
+title: "Título do post"
+date: "2026-01-01"
+description: "Uma descrição curta"
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Conteúdo aqui...
+```
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+O blog já pega automaticamente e coloca na listagem, ordenado por data.
